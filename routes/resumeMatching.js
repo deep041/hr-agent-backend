@@ -287,8 +287,8 @@ router.post("/analyze", protect, upload.array("resumes", 10), async (req, res) =
                 // 4. Use your EXISTING OpenAI analysis logic here.
                 // It must return the same review object as before.
                 const review = await analyzeResumeWithAI(
-                    resumeText,
-                    jobDescription
+                    jobDescription,
+                    resumeText
                 );
 
                 // 5. Save original file and AI result in MongoDB
