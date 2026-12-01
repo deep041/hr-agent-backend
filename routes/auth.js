@@ -5,11 +5,12 @@ import User from "../models/User.js";
 import { protect } from "../middleware/auth.js";
 
 const router = express.Router();
+const isProduction = process.env.NODE_ENV === "production";
 
 const cookieOptions = {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: "/",
 };
@@ -162,8 +163,8 @@ router.post("/logout", (req, res) =>
 {
     res.clearCookie("hiremind_token", {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
         path: "/",
     });
 
